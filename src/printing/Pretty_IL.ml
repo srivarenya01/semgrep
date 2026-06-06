@@ -261,6 +261,7 @@ let pretty_call_special = function
   | IL.Sizeof -> "sizeof"
   | IL.Concat -> "concat"
   | IL.SpreadFn -> "spread"
+  | IL.HashSplatFn -> "hash_splat"
   | IL.Yield -> "yield"
   | IL.Await -> "await"
   | IL.Delete -> "delete"
@@ -334,6 +335,7 @@ and pretty_param = function
       spf "%s%s" (fst pname.IL.ident) default_str
   | IL.PatternParam _ -> "<pattern>"
   | IL.ParamRest pname -> spf "...%s" (fst pname.IL.ident)
+  | IL.ParamHashSplat pname -> spf "**%s" (fst pname.IL.ident)
   | IL.FixmeParam -> "<fixme>"
 
 (*****************************************************************************)

@@ -1,0 +1,25 @@
+rules:
+  - id: test_kwargs_param
+    languages:
+      - python
+    message: taint demo kwargs param
+    severity: WARNING
+    mode: taint
+    pattern-sources:
+      - patterns:
+          - pattern: |
+              def $FUNC(**$KW):
+                ...
+          - focus-metavariable: $KW
+    pattern-sinks:
+      - pattern: sink(...)
+  - id: test_hashsplat_arg
+    languages:
+      - python
+    message: taint demo hashsplat arg
+    severity: WARNING
+    mode: taint
+    pattern-sources:
+      - pattern: tainted
+    pattern-sinks:
+      - pattern: sink(...)

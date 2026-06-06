@@ -1263,10 +1263,10 @@ and map_call_special _env (x, tok) =
     | G.Sizeof -> Sizeof
     | G.ConcatString _kindopt -> Concat
     | G.Spread -> SpreadFn
+    | G.HashSplat -> HashSplatFn
     | G.Require -> Require
     | G.EncodedString _
     | G.Defined
-    | G.HashSplat
     | G.ForOf
     | G.NextArrayIndex ->
         todo (G.E (G.Special (x, tok) |> G.e))),
@@ -1774,6 +1774,9 @@ and map_param ~map_default : G.parameter -> param = function
   | G.ParamRest (_tok, { pname = Some i; pinfo; pdefault = None; _ }) ->
       (* Not expecting default values for ParamRest/varargs. *)
       ParamRest (var_of_id_info i pinfo)
+  | G.ParamHashSplat (_tok, { pname = Some i; pinfo; pdefault = None; _ }) ->
+      (* Not expecting default values for ParamHashSplat/kwargs. *)
+      ParamHashSplat (var_of_id_info i pinfo)
   | G.Param { pname = None; _ }
   | G.ParamRest (_, _)
   | G.ParamHashSplat (_, _)
