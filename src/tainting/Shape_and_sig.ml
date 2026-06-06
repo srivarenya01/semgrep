@@ -757,6 +757,7 @@ end = struct
     |> List.map (function
       | IL.Param { pname; _ } -> P pname
       | IL.ParamRest pname -> Prest pname
+      | IL.ParamHashSplat pname -> Prest pname
       | IL.PatternParam _
       | IL.FixmeParam ->
           Pother)

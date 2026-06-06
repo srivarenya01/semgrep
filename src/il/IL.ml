@@ -404,6 +404,7 @@ and call_special =
   (* old: better in exp: | Operator of G.arithmetic_operator *)
   | Concat (* THINK: Normalize as a Operator G.Concat ? *)
   | SpreadFn
+  | HashSplatFn
   | Yield
   | Await
   (* C++ *)
@@ -586,6 +587,7 @@ and param =
   | Param of name_param
   | PatternParam of G.pattern
   | ParamRest of name  (** variadic, or "the rest of the remaining arguments" *)
+  | ParamHashSplat of name  (** keyword variadic, e.g. Python **kwargs *)
   | FixmeParam
 [@@deriving
   show { with_path = false },

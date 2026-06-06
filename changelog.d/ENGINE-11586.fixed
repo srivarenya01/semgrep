@@ -1,0 +1,1 @@
+Fixed taint propagation for Python `**kwargs` parameters. Previously, `**kwargs` was silently ignored by the taint engine (treated as `FixmeParam`); now it is properly tracked so that taint sources using `focus-metavariable` on `**kwargs` correctly propagate taint inside the function body. Also fixes taint propagation through `**x` splat arguments at call sites.

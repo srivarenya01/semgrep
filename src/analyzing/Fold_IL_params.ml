@@ -32,6 +32,7 @@ let fold :
         | Param { pname = name; pdefault } ->
             f acc name.ident name.id_info pdefault
         | ParamRest name -> f acc name.ident name.id_info None
+        | ParamHashSplat name -> f acc name.ident name.id_info None
         (* JS: {arg} : type *)
         | PatternParam
             (G.OtherPat
